@@ -2587,6 +2587,31 @@ THCS Lê Lợi	giaovien.leloi@gmail.com</textarea>
                 ]
         }
 ]
+      },
+      {
+        id: 8,
+        isPracticalOnly: true,
+        title: "Thi Thực Hành cuối kì 1",
+        subtitle: "Nộp tệp Word / PPT / Excel",
+        essayPrompt: "Em làm bài theo đề thực hành riêng của giáo viên, sau đó bấm nút 'Đính kèm bài thực hành' bên dưới để chọn tệp Word (.doc/.docx), PowerPoint (.ppt/.pptx), Excel (.xls/.xlsx) hoặc PDF (≤ 10 MB) và nhấn nộp về Google Drive cho giáo viên lưu và chấm bài.",
+        color: "from-emerald-600 to-teal-800 border-emerald-300",
+        icon: "upload-cloud",
+        flashcards: [
+          { front: "Hướng dẫn nộp bài", back: "1. Hoàn thiện bài theo đề riêng của giáo viên. 2. Chuyển sang mục 4. Thi Thực Hành. 3. Chọn tệp Word / PPT / Excel / PDF (≤ 10 MB) và bấm Nộp bài." },
+          { front: "Lưu ý khi nộp tệp", back: "Hệ thống giữ nguyên đúng tên tệp gốc của em và tự động gửi về đúng thư mục trường trên Google Drive cho giáo viên." }
+        ],
+        practice: {
+          title: "Kiểm tra nhanh trước khi nộp bài",
+          instruction: "Chọn nhóm phù hợp cho từng thao tác:",
+          choices: ["Nên làm", "Không nên"],
+          items: [
+            { label: "Lưu bài lại trước khi đính kèm nộp", correct: "Nên làm" },
+            { label: "Kiểm tra đúng tên tệp Word / PPT / Excel của mình", correct: "Nên làm" },
+            { label: "Nộp tệp nặng quá 10 MB chưa nén ảnh", correct: "Không nên" },
+            { label: "Ghi sai họ tên hoặc lớp khi đăng nhập", correct: "Không nên" }
+          ]
+        },
+        lessons: []
       }
     ];
 
@@ -2832,7 +2857,7 @@ THCS Lê Lợi	giaovien.leloi@gmail.com</textarea>
         `;
         card.addEventListener("click", () => {
           playTone("click");
-          openRoom(topic.id);
+          openRoom(topic.id, topic.isPracticalOnly ? "showcase" : "explore");
         });
         grid.appendChild(card);
       });
@@ -2845,9 +2870,9 @@ THCS Lê Lợi	giaovien.leloi@gmail.com</textarea>
       const topic = TOPICS.find((t) => t.id === topicId);
       if (!topic) return;
 
-      document.getElementById("room-topic-pill").textContent = topic.isExamTopic
-        ? `Chủ đề đặc biệt • ${topic.subtitle}`
-        : `Chủ đề ${topic.id} • ${topic.subtitle}`;
+      document.getElementById("room-topic-pill").textContent = topic.isPracticalOnly
+        ? `Kiểm tra thực hành • ${topic.subtitle}`
+        : (topic.isExamTopic ? `Chủ đề đặc biệt • ${topic.subtitle}` : `Chủ đề ${topic.id} • ${topic.subtitle}`);
       document.getElementById("room-topic-title").textContent = topic.title;
       document.getElementById("room-stars-badge").textContent = `${state.topicStars[topic.id] || 0}★`;
 
@@ -2870,9 +2895,9 @@ THCS Lê Lợi	giaovien.leloi@gmail.com</textarea>
       });
       const showcaseHeading = document.getElementById("showcase-heading");
       if (showcaseHeading) {
-        showcaseHeading.textContent = topic.isExamTopic
-          ? "Thi Thực Hành & Tủ Sản phẩm nộp bài"
-          : "Tủ sản phẩm & Tự luận ngắn (AI chấm tự động)";
+        showcaseHeading.textContent = topic.isPracticalOnly
+          ? "Nộp bài Thi Thực Hành cuối kì 1 (tự gửi về Drive)"
+          : (topic.isExamTopic ? "Thi Thực Hành & Tủ Sản phẩm nộp bài" : "Tủ sản phẩm & Tự luận ngắn (AI chấm tự động)");
       }
 
       renderFlashcards(topic);
