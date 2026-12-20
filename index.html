@@ -2659,12 +2659,13 @@ THCS Lê Lợi	giaovien.leloi@gmail.com</textarea>
 
     // ================== APP STATE ==================
     const STORAGE_KEY = "ht_tin_hoc_6_hong_thai_v2";
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbw3QUzkB6YhA7nSCFXEjmo9nedIypXWiNxr-QY5-rqE5oD_xRFimsiV6zq_26KlzWg4/exec";
     let state = {
       studentName: "",
       studentClass: "",
       studentSchool: "THCS Hồng Thái",
       soundOn: true,
-      gasUrl: "",
+      gasUrl: DEFAULT_GAS_URL,
       remoteQuestions: [],
       topicStars: {},
       lessonStars: {},
@@ -2701,6 +2702,7 @@ THCS Lê Lợi	giaovien.leloi@gmail.com</textarea>
         if (raw) {
           const parsed = JSON.parse(raw);
           state = { ...state, ...parsed };
+          if (!state.gasUrl || !state.gasUrl.startsWith("https://")) state.gasUrl = DEFAULT_GAS_URL;
           if (!state.practiceDone) state.practiceDone = {};
           if (!state.lessonStars) state.lessonStars = {};
           if (!Array.isArray(state.remoteQuestions)) state.remoteQuestions = [];
@@ -3017,19 +3019,25 @@ THCS Lê Lợi	giaovien.leloi@gmail.com</textarea>
     }
 
     async function syncToGoogleSheets(payload) {
-      if (!state.gasUrl || !state.gasUrl.startsWith("https://")) return null;
+      const targetUrl = (state.gasUrl && state.gasUrl.startsWith("https://")) ? state.gasUrl : DEFAULT_GAS_URL;
+      if (!targetUrl || !targetUrl.startsWith("https://")) return { status: "error", message: "Chưa có liên kết Apps Script." };
       try {
-        const resp = await fetch(state.gasUrl, {
+        const resp = await fetch(targetUrl, {
           method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          redirect: "follow",
           body: JSON.stringify({ school: state.studentSchool || "THCS Hồng Thái", ...payload })
         });
+        const rawText = await resp.text();
         try {
-          return await resp.json();
+          const parsed = JSON.parse(rawText);
+          if (parsed && parsed.status === "ok") return parsed;
+          return { status: "error", message: "Phản hồi Apps Script chưa hợp lệ." };
         } catch (e) {
-          return { status: "ok" };
+          return resp.ok ? { status: "ok" } : { status: "error", message: "Máy chủ Google trả về lỗi." };
         }
       } catch (err) {
-        return null;
+        return { status: "error", message: "Không kết nối được Google Sheets/Drive." };
       }
     }
 
@@ -3894,6 +3902,13 @@ THCS Lê Lợi	giaovien.leloi@gmail.com</textarea>
 
         btn.disabled = false;
         btn.textContent = isPracticalExam ? "Nộp bài thực hành" : "Nộp bài & Chấm AI";
+
+        const uploadFailed = !res || res.status === "error";
+        if (uploadFailed && (isPracticalExam || fileObj)) {
+          playTone("wrong");
+          showToast("Chưa gửi được tệp lên Google Drive! Hãy kiểm tra mạng hoặc quyền Apps Script (Bất kỳ ai) rồi thử lại.");
+          return;
+        }
 
         const aiScore = (isPracticalExam || (fileObj && !text))
           ? 0
