@@ -357,7 +357,7 @@
         <!-- Tab 4: Showcase (Tủ sản phẩm & Hỏi đáp lớp học) -->
         <div id="room-panel-showcase" class="room-panel hidden space-y-4">
           <div>
-            <h3 class="font-black text-base sm:text-lg text-amber-300">Tủ sản phẩm &amp; Tự luận ngắn (AI chấm tự động)</h3>
+            <h3 id="showcase-heading" class="font-black text-base sm:text-lg text-amber-300">Tủ sản phẩm &amp; Tự luận ngắn (AI chấm tự động)</h3>
             <p id="showcase-essay-prompt" class="mt-1 p-3 rounded-2xl bg-sky-950/80 border border-sky-400/40 text-xs sm:text-sm text-sky-100 font-semibold"></p>
           </div>
 
@@ -2032,6 +2032,561 @@ THCS Lê Lợi	giaovien.leloi@gmail.com</textarea>
                 ]
         }
 ]
+      },
+      {
+        id: 7,
+        isExamTopic: true,
+        title: "Ôn tập cuối kì 1",
+        subtitle: "Trắc nghiệm & Thi thực hành",
+        essayPrompt: "Phần III – Tự luận & Thực hành (chọn theo yêu cầu GV): (1) Tìm kiếm & lưu ảnh vai trò tầng ozon; (2) Tìm hiểu Văn Miếu – Quốc Tử Giám, dán đoạn giới thiệu 3–5 dòng vào Word và lưu tệp; (3) Tìm thời tiết & điểm tham quan Vịnh Hạ Long lưu vào Word; (4) Đăng nhập, xem thư và đăng xuất Email; (5) Gửi bài thực hành đính kèm qua Email. Nộp tệp Word / PPT / Excel / PDF (≤ 10 MB) ngay bên dưới!",
+        color: "from-amber-500 to-rose-600 border-amber-300",
+        icon: "clipboard-check",
+        flashcards: [
+          { front: "Thông tin & Dữ liệu", back: "Dữ liệu là con số, văn bản, hình ảnh, âm thanh...; Thông tin là ý nghĩa, hiểu biết rút ra từ dữ liệu. Vật mang tin dùng để lưu và truyền thông tin." },
+          { front: "Xử lí thông tin & Bit/Byte", back: "4 bước: Thu nhận → Lưu trữ → Xử lí → Truyền. Bit (0/1) là đơn vị nhỏ nhất; 1 Byte = 8 Bit; 1 KB = 1024 Byte; số 6 = 110, số 7 = 111." },
+          { front: "Mạng máy tính & Internet", back: "Mạng không dây tiện cho người di chuyển nhiều và sự kiện ngoài trời; mạng có dây nhanh và ổn định hơn. Internet là mạng toàn cầu không thuộc quyền sở hữu của ai." },
+          { front: "WWW, Website & Trình duyệt", back: "WWW là hệ thống các website liên kết với nhau. Trình duyệt web (Chrome, Firefox, Edge...) giúp truy cập trang web; Windows Explorer không phải trình duyệt." },
+          { front: "Tìm kiếm & Thư điện tử", back: "Dùng dấu ngoặc kép \" \" để tìm chính xác cụm từ. Email gửi nhanh, ít tốn kém, đính kèm được tệp nhưng có nguy cơ thư rác, lừa đảo và mã độc." },
+          { front: "Nội dung Thi Thực Hành CK1", back: "Câu 1: Tìm thông tin & ảnh tầng ozon • Câu 2: Văn Miếu – Quốc Tử Giám (Word) • Câu 3: Du lịch Vịnh Hạ Long (Word) • Câu 4–5: Quản lí Email & gửi bài đính kèm." }
+        ],
+        practice: {
+          title: "Ôn tập nhanh đề cương cuối kì 1",
+          instruction: "Chọn nhóm kiến thức đúng cho từng nội dung dưới đây:",
+          choices: ["Thông tin & Máy tính", "Internet & Trình duyệt", "Thư điện tử & An toàn"],
+          items: [
+            { label: "Số 6 mã hóa thành 110, số 7 thành 111", correct: "Thông tin & Máy tính" },
+            { label: "Đặt cụm từ trong dấu ngoặc kép khi tìm kiếm", correct: "Internet & Trình duyệt" },
+            { label: "Gửi nhanh, đính kèm tệp nhưng có nguy cơ thư rác", correct: "Thư điện tử & An toàn" },
+            { label: "Mật khẩu gồm chữ hoa, thường, số, kí tự đặc biệt", correct: "Thư điện tử & An toàn" },
+            { label: "Dấu trang (Bookmark) lưu nhanh website yêu thích", correct: "Internet & Trình duyệt" },
+            { label: "Thu nhận → Lưu trữ → Xử lí → Truyền thông tin", correct: "Thông tin & Máy tính" }
+          ]
+        },
+        lessons: [
+        {
+                "id": "ck1",
+                "title": "Ôn tập trắc nghiệm cuối kì 1 (47 câu)",
+                "questions": [
+                        {
+                                "q": "Phát biểu nào sau đây không chính xác?",
+                                "options": [
+                                        "Mạng không dây thuận tiện cho những người di chuyển nhiều.",
+                                        "Mạng không dây nhanh và ổn định hơn mạng có dây.",
+                                        "Mạng không dây dễ dàng lắp đặt hơn vì không cần khoan đục và lắp đặt đường dây.",
+                                        "Mạng không dây thường được sử dụng cho các thiết bị di động như máy tính bảng, điện thoại, …"
+                                ],
+                                "answer": 1,
+                                "explain": "Đáp án đúng là B: Mạng không dây nhanh và ổn định hơn mạng có dây."
+                        },
+                        {
+                                "q": "Trong khi điều tra, cảnh sát đã phán đoán, suy luận để chứng minh tội phạm. Hành động đó được gọi là?",
+                                "options": [
+                                        "Thu nhận thông tin",
+                                        "Xử lí thông tin",
+                                        "Truyền thông tin",
+                                        "Lưu trữ thông tin"
+                                ],
+                                "answer": 1,
+                                "explain": "Đáp án đúng là B: Xử lí thông tin"
+                        },
+                        {
+                                "q": "Phát biểu nào sau đây không phải là lợi ích của việc sử dụng Internet đối với học sinh?",
+                                "options": [
+                                        "Giúp mở rộng giao lưu kết bạn với các bạn ở nước ngoài.",
+                                        "Giúp tiết kiệm thời gian và cung cấp nhiều tư liệu làm bài tập dự án.",
+                                        "Giúp nâng cao kiến thức bằng cách tham gia các khóa học trực tuyến.",
+                                        "Giúp giải trí bằng cách xem mạng xã hội và chơi điện tử suốt cả ngày."
+                                ],
+                                "answer": 3,
+                                "explain": "Đáp án đúng là D: Giúp giải trí bằng cách xem mạng xã hội và chơi điện tử suốt cả ngày."
+                        },
+                        {
+                                "q": "Trong các tên sau đây, tên nào không phải là tên của trình duyệt web?",
+                                "options": [
+                                        "Mozilla Firefox.",
+                                        "Google Chrome.",
+                                        "Internet Explorer.",
+                                        "Windows Explorer."
+                                ],
+                                "answer": 3,
+                                "explain": "Đáp án đúng là D: Windows Explorer."
+                        },
+                        {
+                                "q": "Phát biểu nào sau đây giải thích đúng cách máy tính biểu diễn văn bản và âm thanh?",
+                                "options": [
+                                        "Văn bản được chuyển thành dãy bit theo từng kí tự; âm thanh được ghi lại giá trị số về độ rung rồi chuyển thành dãy bit.",
+                                        "Máy tính chỉ chuyển được văn bản thành dãy bit, còn âm thanh được lưu giữ nguyên dạng sóng.",
+                                        "Mỗi từ tiếng Việt chỉ được biểu diễn bằng duy nhất một kí hiệu 0 hoặc 1.",
+                                        "Âm thanh phát ra càng cao thì không thể chuyển đổi thành dãy bit được."
+                                ],
+                                "answer": 0,
+                                "explain": "Đáp án đúng là A: Văn bản được chuyển thành dãy bit theo từng kí tự; âm thanh được ghi lại giá trị số về độ rung rồi chuyển thành dãy bit."
+                        },
+                        {
+                                "q": "Trong trường hợp nào mạng không dây tiện dụng hơn mạng có dây?",
+                                "options": [
+                                        "Khi người dùng cần truy cập Internet ở nhiều khu vực khác nhau trong một tòa nhà.",
+                                        "Khi người dùng cần kết nối với các thiết bị có dây như máy tính bàn hoặc máy in.",
+                                        "Khi người dùng cần truyền tải dữ liệu với tốc độ cực cao.",
+                                        "Khi người dùng chỉ làm việc với một thiết bị duy nhất."
+                                ],
+                                "answer": 0,
+                                "explain": "Đáp án đúng là A: Khi người dùng cần truy cập Internet ở nhiều khu vực khác nhau trong một tòa nhà."
+                        },
+                        {
+                                "q": "Khi đăng kí thành công một tài khoản thư điện tử, em cần nhớ gì để có thể đăng nhập vào lần sau?",
+                                "options": [
+                                        "Tên nhà cung cấp dịch vụ Internet.",
+                                        "Ngày tháng năm sinh đã khai báo.",
+                                        "Địa chỉ thư của những người bạn.",
+                                        "Tên đăng nhập và mật khẩu hộp thư."
+                                ],
+                                "answer": 3,
+                                "explain": "Đáp án đúng là D: Tên đăng nhập và mật khẩu hộp thư."
+                        },
+                        {
+                                "q": "Để kết nối với Internet, máy tính phải được cài đặt và cung cấp dịch vụ bởi?",
+                                "options": [
+                                        "Một máy tính khác.",
+                                        "Người quản trị mạng xã hội.",
+                                        "Nhà cung cấp dịch vụ Internet.",
+                                        "Người quản trị mạng máy tính."
+                                ],
+                                "answer": 2,
+                                "explain": "Đáp án đúng là C: Nhà cung cấp dịch vụ Internet."
+                        },
+                        {
+                                "q": "Các thao tác nói, chia sẻ, thông báo, tuyên truyền, biểu đạt, trò chuyện,... của con người được xếp vào hoạt động nào trong quá trình xử lí thông tin?",
+                                "options": [
+                                        "Thu nhận.",
+                                        "Lưu trữ.",
+                                        "Xử lí.",
+                                        "Truyền"
+                                ],
+                                "answer": 3,
+                                "explain": "Đáp án đúng là D: Truyền"
+                        },
+                        {
+                                "q": "Phát biểu nào sau đây đúng?",
+                                "options": [
+                                        "Internet chỉ là mạng kết nối các trang thông tin trên phạm vi toàn cầu.",
+                                        "Internet là một mạng các máy tính liên kết với nhau trên toàn cầu.",
+                                        "Internet là mạng truyền hình kết nối các thiết bị nghe nhìn trong phạm vi một quốc gia.",
+                                        "Internet là mạng kết nối các thiết bị có sử dụng chung nguồn điện."
+                                ],
+                                "answer": 1,
+                                "explain": "Đáp án đúng là B: Internet là một mạng các máy tính liên kết với nhau trên toàn cầu."
+                        },
+                        {
+                                "q": "Phát biểu nào sau đây không phải là đặc điểm của Internet?",
+                                "options": [
+                                        "Phạm vi hoạt động trên toàn cầu.",
+                                        "Có nhiều dịch vụ đa dạng và phong phú.",
+                                        "Không thuộc quyền sở hữu của ai.",
+                                        "Thông tin chính xác tuyệt đối."
+                                ],
+                                "answer": 3,
+                                "explain": "Đáp án đúng là D: Thông tin chính xác tuyệt đối."
+                        },
+                        {
+                                "q": "Số 6 được mã hóa thành dãy bit nào dưới đây?",
+                                "options": [
+                                        "101",
+                                        "100",
+                                        "111",
+                                        "110"
+                                ],
+                                "answer": 3,
+                                "explain": "Đáp án đúng là D: 110"
+                        },
+                        {
+                                "q": "Phần mềm giúp người sử dụng truy cập các trang web trên Internet gọi là gì?",
+                                "options": [
+                                        "Website.",
+                                        "Địa chỉ web.",
+                                        "Trình duyệt web.",
+                                        "Công cụ tìm kiếm."
+                                ],
+                                "answer": 2,
+                                "explain": "Đáp án đúng là C: Trình duyệt web."
+                        },
+                        {
+                                "q": "Trong trang web, liên kết (hay siêu liên kết) là gì?",
+                                "options": [
+                                        "Là địa chỉ thư điện tử.",
+                                        "Là địa chỉ của một trang web.",
+                                        "Là nội dung được thể hiện trên trình duyệt.",
+                                        "Là một thành phần trong trang web trỏ đến vị trí khác trên cùng trang web đó hoặc trỏ đến một trang web khác."
+                                ],
+                                "answer": 3,
+                                "explain": "Đáp án đúng là D: Là một thành phần trong trang web trỏ đến vị trí khác trên cùng trang web đó hoặc trỏ đến một trang web khác."
+                        },
+                        {
+                                "q": "Mạng không dây thường được ưa chuộng trong tình huống nào?",
+                                "options": [
+                                        "Khi kết nối mạng cần đảm bảo tốc độ truyền tải rất nhanh và ổn định.",
+                                        "Khi người dùng phải di chuyển nhiều và cần kết nối mạng mọi lúc, mọi nơi.",
+                                        "Khi cần kết nối với các thiết bị cố định như máy tính để bàn.",
+                                        "Khi kết nối yêu cầu khả năng bảo mật cao nhất."
+                                ],
+                                "answer": 1,
+                                "explain": "Đáp án đúng là B: Khi người dùng phải di chuyển nhiều và cần kết nối mạng mọi lúc, mọi nơi."
+                        },
+                        {
+                                "q": "Đọc bảng thông báo trước cổng bảo tàng ghi \"Mở cửa tham quan từ 8 giờ sáng đến 17 giờ chiều\", lúc 18 giờ tối em đi ngang qua thì sẽ quyết định như thế nào?",
+                                "options": [
+                                        "Mua vé vào tham quan ngay.",
+                                        "Quay về và quay lại tham quan vào sáng hôm sau.",
+                                        "Đứng chờ trước cổng đến nửa đêm.",
+                                        "Gọi bạn bè đến tham quan cùng."
+                                ],
+                                "answer": 1,
+                                "explain": "Đáp án đúng là B: Quay về và quay lại tham quan vào sáng hôm sau."
+                        },
+                        {
+                                "q": "Trong hệ thống nhị phân, giá trị \"0\" và \"1\" có thể biểu diễn gì?",
+                                "options": [
+                                        "Chỉ có thể biểu diễn các số nguyên.",
+                                        "Có thể biểu diễn tất cả các dạng thông tin, bao gồm văn bản, hình ảnh và âm thanh.",
+                                        "Chỉ có thể biểu diễn dữ liệu văn bản.",
+                                        "Chỉ có thể biểu diễn các giá trị số học."
+                                ],
+                                "answer": 1,
+                                "explain": "Đáp án đúng là B: Có thể biểu diễn tất cả các dạng thông tin, bao gồm văn bản, hình ảnh và âm thanh."
+                        },
+                        {
+                                "q": "Nếu bạn đang xem một trang web và bạn muốn quay lại trang trước đó, bạn sẽ nháy chuột vào nút nào trên trình duyệt?",
+                                "options": [
+                                        "← Nút Quay lại trang trước (Back)",
+                                        "↻ Nút Tải lại trang (Reload)",
+                                        "→ Nút Chuyển tới trang sau (Forward)",
+                                        "⌂ Nút Trang chủ (Home)"
+                                ],
+                                "answer": 0,
+                                "explain": "Nút mũi tên hướng sang trái (← Back) giúp quay lại trang web vừa xem trước đó."
+                        },
+                        {
+                                "q": "Ví dụ nào dưới đây cho thấy mạng không dây là lựa chọn tiện dụng?",
+                                "options": [
+                                        "Cài đặt một mạng cho văn phòng nơi có nhiều thiết bị cần kết nối.",
+                                        "Kết nối Internet cho một người đang di chuyển trên xe buýt.",
+                                        "Cung cấp kết nối mạng cho một nhà máy với nhiều máy móc kết nối.",
+                                        "Cài đặt hệ thống mạng cho một bệnh viện với yêu cầu bảo mật cao."
+                                ],
+                                "answer": 1,
+                                "explain": "Đáp án đúng là B: Kết nối Internet cho một người đang di chuyển trên xe buýt."
+                        },
+                        {
+                                "q": "Dữ liệu trong máy tính được mã hóa thành dãy bit vì:",
+                                "options": [
+                                        "Dãy bit đáng tin cậy hơn",
+                                        "Máy tính chỉ làm việc với hai kí tự 0 và 1",
+                                        "Dãy bit được xử lí dễ dàng hơn",
+                                        "Dãy bit chiếm ít dung lượng nhớ hơn"
+                                ],
+                                "answer": 1,
+                                "explain": "Đáp án đúng là B: Máy tính chỉ làm việc với hai kí tự 0 và 1"
+                        },
+                        {
+                                "q": "Để tìm kiếm thông tin về virus Corona, em sử dụng từ khoá nào sau đây để thu hẹp phạm vi tìm kiếm nhất?",
+                                "options": [
+                                        "Corona.",
+                                        "Virus Corona.",
+                                        "\"Virus Corona\".",
+                                        "“Virus”+Corona."
+                                ],
+                                "answer": 2,
+                                "explain": "Đáp án đúng là C: \"Virus Corona\"."
+                        },
+                        {
+                                "q": "Trình duyệt web là gì?",
+                                "options": [
+                                        "Một phần mềm giúp người dùng truy cập các dịch vụ Internet.",
+                                        "Một thiết bị phần cứng giúp kết nối Internet.",
+                                        "Một phần mềm để soạn thảo các trang web.",
+                                        "Một hệ thống mạng giúp truyền tải thông tin qua Internet."
+                                ],
+                                "answer": 0,
+                                "explain": "Đáp án đúng là A: Một phần mềm giúp người dùng truy cập các dịch vụ Internet."
+                        },
+                        {
+                                "q": "Mỗi website bắt buộc phải có?",
+                                "options": [
+                                        "Địa chỉ thư điện tử.",
+                                        "Một địa chỉ truy cập.",
+                                        "Địa chỉ trụ sở của đơn vị sở hữu.",
+                                        "Tên cá nhân hoặc tổ chức sở hữu."
+                                ],
+                                "answer": 1,
+                                "explain": "Đáp án đúng là B: Một địa chỉ truy cập."
+                        },
+                        {
+                                "q": "Trước cổng khu du lịch có tấm biển ghi: \"Giá vé: 50 000 đồng\". Phát biểu nào sau đây đúng?",
+                                "options": [
+                                        "Dòng chữ trên biển là dữ liệu; nhờ đọc nó mà khách có được thông tin về giá vé.",
+                                        "Tấm biển là dữ liệu, còn dòng chữ là vật mang tin.",
+                                        "Hiểu biết về giá vé là dữ liệu, dòng chữ trên biển là thông tin.",
+                                        "Tấm biển vừa là thông tin vừa là dữ liệu."
+                                ],
+                                "answer": 0,
+                                "explain": "Đáp án đúng là A: Dòng chữ trên biển là dữ liệu; nhờ đọc nó mà khách có được thông tin về giá vé."
+                        },
+                        {
+                                "q": "Điền vào chỗ chấm: Máy tìm kiếm là công cụ hỗ trợ….. trên Internet theo yêu cầu của người sử dụng.",
+                                "options": [
+                                        "Tìm kiếm thông tin.",
+                                        "Liên kết.",
+                                        "Từ khoá.",
+                                        "Danh sách liên kết."
+                                ],
+                                "answer": 0,
+                                "explain": "Đáp án đúng là A: Tìm kiếm thông tin."
+                        },
+                        {
+                                "q": "Các thao tác lập luận, giải thích, phân tích, phán đoán, tưởng tượng,... của con người được xếp vào hoạt động nào trong quá trình xử lí thông tin?",
+                                "options": [
+                                        "Thu nhận.",
+                                        "Lưu trữ",
+                                        "Xử lí.",
+                                        "Truyền"
+                                ],
+                                "answer": 2,
+                                "explain": "Đáp án đúng là C: Xử lí."
+                        },
+                        {
+                                "q": "Đặc điểm nào sau đây không phải là ưu điểm của thư điện tử?",
+                                "options": [
+                                        "Ít tốn kém.",
+                                        "Có thể gửi kèm tệp.",
+                                        "Gửi và nhận thư nhanh chóng.",
+                                        "Có thể gửi và nhận thư mà không gặp phiền phức gì."
+                                ],
+                                "answer": 3,
+                                "explain": "Đáp án đúng là D: Có thể gửi và nhận thư mà không gặp phiền phức gì."
+                        },
+                        {
+                                "q": "World Wide Web là gì?",
+                                "options": [
+                                        "Tên khác của Internet.",
+                                        "Một phần mềm máy tính.",
+                                        "Một hệ thống các website trên Internet cho phép người sử dụng xem và chia sẻ thông tin qua các trang web được liên kết với nhau.",
+                                        "Một trò chơi máy tính."
+                                ],
+                                "answer": 2,
+                                "explain": "Đáp án đúng là C: Một hệ thống các website trên Internet cho phép người sử dụng xem và chia sẻ thông tin qua các trang web được liên kết với nhau."
+                        },
+                        {
+                                "q": "Số 7 được mã hóa thành dãy bit nào dưới đây?",
+                                "options": [
+                                        "101",
+                                        "100",
+                                        "111",
+                                        "110"
+                                ],
+                                "answer": 2,
+                                "explain": "Đáp án đúng là C: 111"
+                        },
+                        {
+                                "q": "Kết quả của việc nhìn thấy hoặc nghe thấy ở con người được xếp vào hoạt động nào trong quá trình xử lí thông tin?",
+                                "options": [
+                                        "Thu nhận.",
+                                        "Lưu trữ.",
+                                        "xử lí.",
+                                        "Truyền"
+                                ],
+                                "answer": 0,
+                                "explain": "Đáp án đúng là A: Thu nhận."
+                        },
+                        {
+                                "q": "Khi muốn tìm kiếm thông tin về \"địa chỉ các trường học tại Hà Nội\", từ khoá nào là tốt nhất?",
+                                "options": [
+                                        "Trường học Hà Nội.",
+                                        "Địa chỉ trường học Hà Nội.",
+                                        "Hà Nội trường học.",
+                                        "Các trường học Hà Nội."
+                                ],
+                                "answer": 1,
+                                "explain": "Đáp án đúng là B: Địa chỉ trường học Hà Nội."
+                        },
+                        {
+                                "q": "Đâu là ưu điểm nổi bật nhất của thư điện tử so với thư truyền thống (thư giấy) về mặt tốc độ và chi phí?",
+                                "options": [
+                                        "Dễ dàng tổ chức và lưu trữ trên máy chủ.",
+                                        "Thời gian gửi và nhận nhanh, chi phí gần như bằng không cho mỗi lần gửi.",
+                                        "Khả năng gửi được các tệp đính kèm lớn.",
+                                        "Tính bảo mật tuyệt đối của nội dung thư."
+                                ],
+                                "answer": 1,
+                                "explain": "Đáp án đúng là B: Thời gian gửi và nhận nhanh, chi phí gần như bằng không cho mỗi lần gửi."
+                        },
+                        {
+                                "q": "Nghe bản tin dự báo thời tiết \"Sáng mai nhiệt độ giảm sâu, trời rét đậm\", em sẽ xử lí thông tin và quyết định như thế nào?",
+                                "options": [
+                                        "Mặc đồng phục mùa hè.",
+                                        "Mặc thêm áo ấm khi đi học.",
+                                        "Đi học mang theo kính râm.",
+                                        "Chuẩn bị quạt cầm tay."
+                                ],
+                                "answer": 1,
+                                "explain": "Đáp án đúng là B: Mặc thêm áo ấm khi đi học."
+                        },
+                        {
+                                "q": "Thao tác ghi nhớ và cất giữ tài liệu của con người được xếp vào hoạt động nào trong quá trình xử lí thông tin?",
+                                "options": [
+                                        "Thu nhận.",
+                                        "Lưu Trữ.",
+                                        "Xử lí.",
+                                        "Truyền."
+                                ],
+                                "answer": 1,
+                                "explain": "Đáp án đúng là B: Lưu Trữ."
+                        },
+                        {
+                                "q": "Trong các địa chỉ sau, đâu là địa chỉ website của máy tìm kiếm?",
+                                "options": [
+                                        "https://nguyeminhanh@gmail.com",
+                                        "https://vietnamnet.vn",
+                                        "https://www.bing.com",
+                                        "https://hocmai.vn"
+                                ],
+                                "answer": 2,
+                                "explain": "Đáp án đúng là C: https://www.bing.com"
+                        },
+                        {
+                                "q": "Địa chỉ trang web nào sau đây là hợp lệ?",
+                                "options": [
+                                        "www \\\\ tienphong.vn",
+                                        "https://nguyennghia@gmail.com",
+                                        "https \\\\: www. tienphong.vn",
+                                        "https://www.tienphong.vn"
+                                ],
+                                "answer": 3,
+                                "explain": "Đáp án đúng là D: https://www.tienphong.vn"
+                        },
+                        {
+                                "q": "Máy tìm kiếm là gì?",
+                                "options": [
+                                        "Một động cơ cung cấp sức mạnh cho Internet.",
+                                        "Một chương trình bảo vệ máy tính khỏi virus.",
+                                        "Một chương trình sắp xếp dữ liệu trên máy tính của bạn.",
+                                        "Một website đặc biệt hỗ trợ người sử dụng tìm kiếm thông tin trên Internet."
+                                ],
+                                "answer": 3,
+                                "explain": "Đáp án đúng là D: Một website đặc biệt hỗ trợ người sử dụng tìm kiếm thông tin trên Internet."
+                        },
+                        {
+                                "q": "Vấn đề nào sau đây là nhược điểm của thư điện tử, liên quan đến tính riêng tư và an toàn thông tin?",
+                                "options": [
+                                        "Có thể gửi thư cùng lúc cho nhiều người.",
+                                        "Nguy cơ bị tấn công lừa đảo, phát tán mã độc và kèm thư rác.",
+                                        "Phải có kết nối mạng mới sử dụng được.",
+                                        "Dễ gây ra tình trạng quá tải hộp thư."
+                                ],
+                                "answer": 1,
+                                "explain": "Đáp án đúng là B: Nguy cơ bị tấn công lừa đảo, phát tán mã độc và kèm thư rác."
+                        },
+                        {
+                                "q": "Website là gì?",
+                                "options": [
+                                        "Một dịch vụ lưu trữ dữ liệu trực tuyến.",
+                                        "Một trang web đơn lẻ không thể liên kết với các trang khác.",
+                                        "Một tập hợp các trang web được kết nối với nhau thông qua các liên kết, thường chứa thông tin, hình ảnh và các tài nguyên đa phương tiện.",
+                                        "Một thiết bị phần cứng kết nối mạng Internet."
+                                ],
+                                "answer": 2,
+                                "explain": "Đáp án đúng là C: Một tập hợp các trang web được kết nối với nhau thông qua các liên kết, thường chứa thông tin, hình ảnh và các tài nguyên đa phương tiện."
+                        },
+                        {
+                                "q": "Phát biểu nào không đúng khi nói về Internet?",
+                                "options": [
+                                        "Một mạng lưới rộng lớn kết nối hàng triệu máy tính trên khắp thế giới.",
+                                        "Một mạng kết nối các hệ thống máy tính và các thiết bị với nhau giúp người sử dụng có thể xem, tìm kiếm, chia sẻ và trao đổi thông tin, …",
+                                        "Một mạng công cộng không thuộc sở hữu hay do bất kì một tổ chức hoặc cá nhân nào điều hành.",
+                                        "Một mạng kết nối các máy tính với nhau được tổ chức và giám sát bởi một cơ quan quản lí."
+                                ],
+                                "answer": 3,
+                                "explain": "Đáp án đúng là D: Một mạng kết nối các máy tính với nhau được tổ chức và giám sát bởi một cơ quan quản lí."
+                        },
+                        {
+                                "q": "Mạng không dây có ưu điểm gì trong việc sử dụng cho các sự kiện ngoài trời?",
+                                "options": [
+                                        "Đảm bảo tốc độ truyền tải cực nhanh và ổn định.",
+                                        "Không yêu cầu lắp đặt cáp phức tạp, dễ dàng di chuyển và thiết lập.",
+                                        "Có thể truyền tải dữ liệu qua khoảng cách rất xa.",
+                                        "Kết nối nhiều thiết bị mà không bị giảm tốc độ."
+                                ],
+                                "answer": 1,
+                                "explain": "Đáp án đúng là B: Không yêu cầu lắp đặt cáp phức tạp, dễ dàng di chuyển và thiết lập."
+                        },
+                        {
+                                "q": "Địa chỉ của một website chính là địa chỉ của thành phần nào sau đây?",
+                                "options": [
+                                        "Địa chỉ của trang web cuối cùng trong website.",
+                                        "Địa chỉ thư điện tử của người quản lí website.",
+                                        "Địa chỉ của trang chủ (homepage) – trang được mở ra đầu tiên khi truy cập website đó.",
+                                        "Địa chỉ nhà riêng của người tạo ra website."
+                                ],
+                                "answer": 2,
+                                "explain": "Đáp án đúng là C: Địa chỉ của trang chủ (homepage) – trang được mở ra đầu tiên khi truy cập website đó."
+                        },
+                        {
+                                "q": "Trên trang web Bách khoa toàn thư mở tiếng Việt (vi.wikipedia.org), để tra cứu nhanh thông tin về một chủ đề cụ thể, người dùng nhập từ khoá vào vị trí nào?",
+                                "options": [
+                                        "Thanh địa chỉ của trình duyệt.",
+                                        "Ô tìm kiếm ở góc trên bên phải của trang web.",
+                                        "Nút quay lại trang trước trên trình duyệt.",
+                                        "Nút quay về trang chủ của trình duyệt."
+                                ],
+                                "answer": 1,
+                                "explain": "Đáp án đúng là B: Ô tìm kiếm ở góc trên bên phải của trang web."
+                        },
+                        {
+                                "q": "Lớp trưởng cần gửi thông báo kèm tệp lịch tập văn nghệ cho tất cả 40 bạn trong lớp cùng một lúc với chi phí thấp nhất. Vì sao lớp trưởng nên chọn dùng dịch vụ thư điện tử thay vì gửi thư giấy qua bưu điện?",
+                                "options": [
+                                        "Vì thư giấy không thể viết được thông báo tập văn nghệ.",
+                                        "Vì dịch vụ thư điện tử không cần kết nối mạng Internet.",
+                                        "Vì thư điện tử gửi được đồng thời cho nhiều người, đính kèm được tệp tin, đến nơi tức thì và miễn phí.",
+                                        "Vì thư điện tử tự động ngăn chặn được mọi loại virus máy tính."
+                                ],
+                                "answer": 2,
+                                "explain": "Đáp án đúng là C: Vì thư điện tử gửi được đồng thời cho nhiều người, đính kèm được tệp tin, đến nơi tức thì và miễn phí."
+                        },
+                        {
+                                "q": "Cho tình huống: \"Em thấy quả cam có màu vàng, biết nó sắp chín\", em hãy chọn câu đúng trong các câu sau?",
+                                "options": [
+                                        "Quả cam có màu vàng là kết quả xử lí thông tin.",
+                                        "Quả cam có màu vàng là thông tin ra, quả cam sắp chín là kết quả xử lí thông tin.",
+                                        "Quả cam có màu vàng là thông tin vào, quả cam sắp chín là kết quả xử lí thông tin.",
+                                        "Quả cam sắp chín là thông tin vào."
+                                ],
+                                "answer": 2,
+                                "explain": "Đáp án đúng là C: Quả cam có màu vàng là thông tin vào, quả cam sắp chín là kết quả xử lí thông tin."
+                        },
+                        {
+                                "q": "Khi muốn lưu địa chỉ một trang web yêu thích trên trình duyệt để lần sau truy cập lại nhanh chóng mà không cần gõ lại địa chỉ, em sử dụng chức năng nào?",
+                                "options": [
+                                        "Nút tải lại trang (Reload).",
+                                        "Nút quay về trang chủ (Home).",
+                                        "Nút đánh dấu trang (Bookmark) để lưu vào thanh đánh dấu.",
+                                        "Nút đến trang tiếp theo (Forward)."
+                                ],
+                                "answer": 2,
+                                "explain": "Đáp án đúng là C: Nút đánh dấu trang (Bookmark) để lưu vào thanh đánh dấu."
+                        },
+                        {
+                                "q": "So với việc gọi điện thoại trực tiếp, dịch vụ thư điện tử thuận tiện hơn ở điểm nào sau đây?",
+                                "options": [
+                                        "Người nhận bắt buộc phải nghe máy ngay tại thời điểm gửi.",
+                                        "Có thể gửi kèm tệp văn bản, hình ảnh, âm thanh và người nhận có thể mở xem lại bất cứ lúc nào.",
+                                        "Không cần sử dụng mạng Internet vẫn gửi được nội dung ngay lập tức.",
+                                        "Không bao giờ gặp tình trạng thư giả mạo hay thư quảng cáo rác."
+                                ],
+                                "answer": 1,
+                                "explain": "Đáp án đúng là B: Có thể gửi kèm tệp văn bản, hình ảnh, âm thanh và người nhận có thể mở xem lại bất cứ lúc nào."
+                        }
+                ]
+        }
+]
       }
     ];
 
@@ -2290,9 +2845,35 @@ THCS Lê Lợi	giaovien.leloi@gmail.com</textarea>
       const topic = TOPICS.find((t) => t.id === topicId);
       if (!topic) return;
 
-      document.getElementById("room-topic-pill").textContent = `Chủ đề ${topic.id} • ${topic.subtitle}`;
+      document.getElementById("room-topic-pill").textContent = topic.isExamTopic
+        ? `Chủ đề đặc biệt • ${topic.subtitle}`
+        : `Chủ đề ${topic.id} • ${topic.subtitle}`;
       document.getElementById("room-topic-title").textContent = topic.title;
       document.getElementById("room-stars-badge").textContent = `${state.topicStars[topic.id] || 0}★`;
+
+      const tabLabels = topic.isExamTopic
+        ? {
+            explore: '<i data-lucide="book-open" class="w-4 h-4"></i> 1. Ôn tập đề cương',
+            practice: '<i data-lucide="puzzle" class="w-4 h-4"></i> 2. Luyện nhanh',
+            challenge: '<i data-lucide="zap" class="w-4 h-4"></i> 3. Ôn tập trắc nghiệm',
+            showcase: '<i data-lucide="upload" class="w-4 h-4"></i> 4. Thi Thực Hành'
+          }
+        : {
+            explore: '<i data-lucide="book-open" class="w-4 h-4"></i> 1. Góc Khám phá',
+            practice: '<i data-lucide="puzzle" class="w-4 h-4"></i> 2. Góc Thực hành',
+            challenge: '<i data-lucide="zap" class="w-4 h-4"></i> 3. Góc Thử thách',
+            showcase: '<i data-lucide="message-square-plus" class="w-4 h-4"></i> 4. Tủ Sản phẩm'
+          };
+      document.querySelectorAll(".room-tab").forEach((btn) => {
+        const key = btn.dataset.roomTab;
+        if (tabLabels[key]) btn.innerHTML = tabLabels[key];
+      });
+      const showcaseHeading = document.getElementById("showcase-heading");
+      if (showcaseHeading) {
+        showcaseHeading.textContent = topic.isExamTopic
+          ? "Thi Thực Hành & Tủ Sản phẩm nộp bài"
+          : "Tủ sản phẩm & Tự luận ngắn (AI chấm tự động)";
+      }
 
       renderFlashcards(topic);
       renderPractice(topic);
