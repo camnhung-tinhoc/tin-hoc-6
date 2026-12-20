@@ -712,10 +712,6 @@ function doPost(e) {
   lock.waitLock(15000);
   try {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var sheet = ss.getSheetByName("KetQua");
-    if (!sheet) {
-      sheet = ss.getSheets().filter(function(sh) { var n = sh.getName(); return n !== "NganHangCauHoi" &amp;&amp; n !== "GiaoVien"; })[0] || ss.insertSheet("KetQua");
-    }
     var d = JSON.parse(e.postData.contents);
     var rawSchool = String(d.school || "THCS Hồng Thái").trim();
     var matchGV = timTruongTrongGiaoVien(ss, rawSchool);
@@ -727,19 +723,31 @@ function doPost(e) {
       var schoolFolders = rootFolder.getFoldersByName(schoolName);
       var schoolFolder = schoolFolders.hasNext() ? schoolFolders.next() : rootFolder.createFolder(schoolName);
       chiaSeChoGiaoVien(matchGV, schoolFolder);
+      var classFolderName = "Lớp " + String(d.className || "ChuaRo").trim();
+      var classFolders = schoolFolder.getFoldersByName(classFolderName);
+      var classFolder = classFolders.hasNext() ? classFolders.next() : schoolFolder.createFolder(classFolderName);
       var blob = Utilities.newBlob(Utilities.base64Decode(d.fileBase64), d.fileMime || "application/octet-stream", d.fileName);
-      var f = schoolFolder.createFile(blob);
+      var f = classFolder.createFile(blob);
       f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
       fileUrl = f.getUrl();
     }
-    var aiScore = d.score || 0, aiFeedback = "";
-    if (d.activityType === "Tủ Sản phẩm") {
-      if (d.detail &amp;&amp; !d.isFileOnly) {
-        var res = chamBangAI(d.topic, d.detail);
-        aiScore = res.score; aiFeedback = res.feedback;
-      } else if (fileUrl) {
-        aiFeedback = "Đã nộp tệp thực hành - chờ giáo viên chấm.";
+    if (d.activityType === "Thi Thực Hành" || (d.fileBase64 &amp;&amp; d.fileName)) {
+      var thSheet = ss.getSheetByName("ThiThucHanh");
+      if (!thSheet) {
+        thSheet = ss.insertSheet("ThiThucHanh");
+        thSheet.appendRow(["Thời gian", "Trường", "Lớp", "Họ tên", "Chủ đề / Đề thi", "Tên tệp", "Link tệp trên Drive", "Ghi chú của học sinh", "Điểm giáo viên chấm", "Nhận xét giáo viên"]);
       }
+      thSheet.appendRow([new Date(), schoolName, d.className || "", d.name || "", d.topic || "", d.fileName || "", fileUrl, d.detail || "", "", ""]);
+      return ContentService.createTextOutput(JSON.stringify({ status: "ok", aiScore: 0, aiFeedback: "Đã nộp bài thực hành về Google Drive cho giáo viên!", fileUrl: fileUrl })).setMimeType(ContentService.MimeType.JSON);
+    }
+    var sheet = ss.getSheetByName("KetQua");
+    if (!sheet) {
+      sheet = ss.getSheets().filter(function(sh) { var n = sh.getName(); return n !== "NganHangCauHoi" &amp;&amp; n !== "GiaoVien" &amp;&amp; n !== "ThiThucHanh"; })[0] || ss.insertSheet("KetQua");
+    }
+    var aiScore = d.score || 0, aiFeedback = "";
+    if (d.activityType === "Tủ Sản phẩm" &amp;&amp; d.detail &amp;&amp; !d.skipAI) {
+      var res = chamBangAI(d.topic, d.detail);
+      aiScore = res.score; aiFeedback = res.feedback;
     }
     sheet.appendRow([new Date(), schoolName, d.activityType || "", d.name || "", d.className || "", d.topic || "", aiScore, d.timeSec || 0, d.detail || "", aiFeedback, fileUrl]);
     return ContentService.createTextOutput(JSON.stringify({ status: "ok", aiScore: aiScore, aiFeedback: aiFeedback, fileUrl: fileUrl })).setMimeType(ContentService.MimeType.JSON);
@@ -2896,8 +2904,18 @@ THCS Lê Lợi	giaovien.leloi@gmail.com</textarea>
       const showcaseHeading = document.getElementById("showcase-heading");
       if (showcaseHeading) {
         showcaseHeading.textContent = topic.isPracticalOnly
-          ? "Nộp bài Thi Thực Hành cuối kì 1 (tự gửi về Drive)"
+          ? "Nộp bài Thi Thực Hành cuối kì 1 (gửi trực tiếp về Drive cho giáo viên)"
           : (topic.isExamTopic ? "Thi Thực Hành & Tủ Sản phẩm nộp bài" : "Tủ sản phẩm & Tự luận ngắn (AI chấm tự động)");
+      }
+      const showcaseBtn = document.getElementById("btn-showcase-post");
+      if (showcaseBtn) {
+        showcaseBtn.textContent = topic.isPracticalOnly ? "Nộp bài thực hành" : "Nộp bài & Chấm AI";
+      }
+      const showcaseInput = document.getElementById("input-showcase-note");
+      if (showcaseInput) {
+        showcaseInput.placeholder = topic.isPracticalOnly
+          ? "Ghi chú thêm cho giáo viên (không bắt buộc)..."
+          : "Ghi chú bài làm hoặc câu trả lời ngắn...";
       }
 
       renderFlashcards(topic);
@@ -3840,24 +3858,31 @@ THCS Lê Lợi	giaovien.leloi@gmail.com</textarea>
         const input = document.getElementById("input-showcase-note");
         const text = input.value.trim();
         const fileObj = selectedPracticeFile;
+        const postTopic = TOPICS.find((t) => t.id === activeRoomTopicId);
+        const isPracticalExam = Boolean(postTopic && postTopic.isPracticalOnly);
+
+        if (isPracticalExam && !fileObj) {
+          showToast("Em hãy bấm đính kèm tệp bài thực hành (Word / PPT / Excel / PDF) trước khi nộp nhé!");
+          return;
+        }
         if (!text && !fileObj) {
           showToast("Em hãy nhập câu trả lời hoặc đính kèm tệp Word / PPT / Excel trước khi nộp nhé!");
           return;
         }
-        const postTopic = TOPICS.find((t) => t.id === activeRoomTopicId);
         const btn = document.getElementById("btn-showcase-post");
         btn.disabled = true;
-        btn.textContent = fileObj ? "Đang tải tệp lên..." : "Đang chấm AI...";
+        btn.textContent = isPracticalExam ? "Đang gửi bài về Drive..." : (fileObj ? "Đang tải tệp lên..." : "Đang chấm AI...");
 
         const payload = {
-          activityType: "Tủ Sản phẩm",
+          activityType: isPracticalExam ? "Thi Thực Hành" : "Tủ Sản phẩm",
           name: state.studentName || "Học sinh lớp 6",
           className: state.studentClass || "6.1",
           topic: postTopic ? postTopic.title : `Chủ đề ${activeRoomTopicId}`,
           score: 0,
           timeSec: 0,
           detail: text || (fileObj ? `[Nộp tệp thực hành: ${fileObj.name}]` : ""),
-          isFileOnly: Boolean(fileObj && !text)
+          isFileOnly: Boolean(fileObj && !text),
+          skipAI: isPracticalExam
         };
         if (fileObj) {
           payload.fileName = fileObj.name;
@@ -3868,16 +3893,18 @@ THCS Lê Lợi	giaovien.leloi@gmail.com</textarea>
         const res = await syncToGoogleSheets(payload);
 
         btn.disabled = false;
-        btn.textContent = "Nộp bài & Chấm AI";
+        btn.textContent = isPracticalExam ? "Nộp bài thực hành" : "Nộp bài & Chấm AI";
 
-        const aiScore = (fileObj && !text)
+        const aiScore = (isPracticalExam || (fileObj && !text))
           ? 0
           : (res && typeof res.aiScore === "number" ? res.aiScore : (text.length >= 25 ? 8 : 6));
-        const aiFeedback = (res && res.aiFeedback)
-          ? res.aiFeedback
-          : (fileObj && !text
-              ? "Đã ghi nhận tệp thực hành trên máy! (Gắn liên kết Apps Script để tự lưu tệp về Google Drive của thầy cô)."
-              : "Đã ghi nhận bài làm tự học của em! (Gắn link Apps Script có Gemini Key để AI nhận xét chi tiết hơn).");
+        const aiFeedback = isPracticalExam
+          ? ((res && res.aiFeedback) ? res.aiFeedback : "Đã nộp bài thực hành về Google Drive cho giáo viên chấm.")
+          : ((res && res.aiFeedback)
+              ? res.aiFeedback
+              : (fileObj && !text
+                  ? "Đã ghi nhận tệp thực hành về Google Drive cho giáo viên chấm."
+                  : "Đã ghi nhận bài làm tự học của em! (Gắn link Apps Script có Gemini Key để AI nhận xét chi tiết hơn)."));
 
         state.showcasePosts.push({
           author: state.studentName || "Học sinh lớp 6",
@@ -3895,7 +3922,7 @@ THCS Lê Lợi	giaovien.leloi@gmail.com</textarea>
         clearSelectedPracticeFile();
         playTone("correct");
         if (postTopic) renderShowcase(postTopic);
-        showToast(fileObj ? "Đã nộp tệp thực hành thành công!" : "Đã nộp bài và ghi nhận nhận xét!");
+        showToast(isPracticalExam ? "Đã nộp bài thi thực hành về Drive thành công!" : (fileObj ? "Đã nộp tệp thực hành thành công!" : "Đã nộp bài và ghi nhận nhận xét!"));
       });
 
       // Quiz bindings
