@@ -649,10 +649,32 @@
           <input id="setting-sound" type="checkbox" checked class="w-5 h-5 accent-amber-400" />
         </label>
 
-        <div class="p-3 rounded-2xl bg-slate-800/80 border border-white/10">
-          <label for="setting-gas-url" class="block font-semibold text-sky-200 mb-1">
-            Liên kết Google Apps Script (dành cho Giáo viên - tùy chọn)
-          </label>
+        <div id="teacher-lock-box" class="p-3 rounded-2xl bg-slate-800/80 border border-amber-400/25 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold text-amber-300 text-xs sm:text-sm flex items-center gap-1.5">
+              <i data-lucide="lock" class="w-4 h-4"></i>
+              Cấu hình Giáo viên (đã khóa)
+            </span>
+          </div>
+          <div class="flex gap-2">
+            <input id="input-teacher-pin" type="password" inputmode="numeric" maxlength="12" placeholder="Nhập mã khóa giáo viên..."
+              class="flex-1 px-3 py-2 rounded-xl bg-slate-950 text-white border border-white/20 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400" />
+            <button id="btn-unlock-teacher" type="button"
+              class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs shrink-0 cursor-pointer">
+              Mở khóa
+            </button>
+          </div>
+        </div>
+
+        <div id="teacher-settings-panel" class="hidden p-3 rounded-2xl bg-slate-800/80 border border-white/10">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <label for="setting-gas-url" class="block font-semibold text-sky-200">
+              Liên kết Google Apps Script (dành cho Giáo viên)
+            </label>
+            <button id="btn-lock-teacher" type="button" class="px-2 py-0.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold text-[11px] cursor-pointer shrink-0">
+              Khóa lại
+            </button>
+          </div>
           <input id="setting-gas-url" type="url" placeholder="https://script.google.com/macros/s/.../exec"
             class="w-full px-3 py-2 rounded-xl bg-slate-950 text-white border border-white/20 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400" />
           <p class="mt-1.5 text-xs text-slate-400">
@@ -3734,11 +3756,62 @@ THCS Lê Lợi	giaovien.leloi@gmail.com</textarea>
         loadRemoteQuestionsFromSheets(false, inputUrl || state.gasUrl);
       });
 
+      const TEACHER_PIN = "2026";
+      let teacherSettingsUnlocked = false;
+
+      function setTeacherSettingsUnlocked(unlocked) {
+        teacherSettingsUnlocked = Boolean(unlocked);
+        const lockBox = document.getElementById("teacher-lock-box");
+        const panel = document.getElementById("teacher-settings-panel");
+        const pinInput = document.getElementById("input-teacher-pin");
+        if (lockBox) lockBox.classList.toggle("hidden", teacherSettingsUnlocked);
+        if (panel) panel.classList.toggle("hidden", !teacherSettingsUnlocked);
+        if (pinInput) pinInput.value = "";
+      }
+
+      function tryUnlockTeacherSettings() {
+        const pinInput = document.getElementById("input-teacher-pin");
+        const entered = pinInput ? pinInput.value.trim() : "";
+        if (entered === TEACHER_PIN) {
+          playTone("correct");
+          setTeacherSettingsUnlocked(true);
+          showToast("Đã mở khóa cấu hình Giáo viên!");
+        } else {
+          playTone("wrong");
+          showToast("Sai mã khóa giáo viên!");
+          if (pinInput) {
+            pinInput.value = "";
+            pinInput.focus();
+          }
+        }
+      }
+
+      document.getElementById("btn-unlock-teacher").addEventListener("click", tryUnlockTeacherSettings);
+      document.getElementById("input-teacher-pin").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          tryUnlockTeacherSettings();
+        }
+      });
+      document.getElementById("btn-lock-teacher").addEventListener("click", () => {
+        playTone("click");
+        setTeacherSettingsUnlocked(false);
+        showToast("Đã khóa lại cấu hình Giáo viên.");
+      });
+
+      document.querySelectorAll('[data-close-modal="modal-settings"]').forEach((btn) => {
+        btn.addEventListener("click", () => setTeacherSettingsUnlocked(false));
+      });
+
       document.getElementById("btn-save-settings").addEventListener("click", () => {
         state.soundOn = document.getElementById("setting-sound").checked;
-        state.gasUrl = document.getElementById("setting-gas-url").value.trim();
+        if (teacherSettingsUnlocked) {
+          const newUrl = document.getElementById("setting-gas-url").value.trim();
+          state.gasUrl = newUrl.startsWith("https://") ? newUrl : DEFAULT_GAS_URL;
+        }
         saveState();
         syncHomeUI();
+        setTeacherSettingsUnlocked(false);
         document.getElementById("modal-settings").classList.add("hidden");
         showToast("Đã lưu cài đặt phòng học ảo!");
         if (state.gasUrl && state.gasUrl.startsWith("https://")) {
