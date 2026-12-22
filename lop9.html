@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nộp Bài Thực Hành Tin Học 9 — PowerPoint &amp; Excel</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .drop-active {
+      border-color: #4f46e5 !important;
+      background-color: #eef2ff !important;
+      transform: scale(1.01);
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeSlide 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/60 to-sky-50 text-slate-800 antialiased flex flex-col">
+
+  <!-- Top Header -->
+  <header class="w-full bg-white/85 backdrop-blur border-b border-slate-200/80 sticky top-0 z-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 truncate">Nộp Bài Thực Hành Tin Học 9</h1>
+          <p class="text-xs text-slate-500 truncate">
+            <span id="header-school-name">THCS Hồng Thái</span> &bull; Không cần tài khoản Google
+          </p>
+        </div>
+      </div>
+      <button id="btn-open-settings" type="button"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-indigo-700 hover:bg-indigo-50 border border-slate-200 transition shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span class="hidden sm:inline">Giáo viên</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Allowed Formats Banner -->
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-200/90 rounded-2xl px-4 py-3 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium text-slate-600">
+        <span>Định dạng được phép nộp:</span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200 font-semibold text-xs">
+          <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+          PowerPoint (.ppt, .pptx)
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold text-xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          Excel (.xls, .xlsx)
+        </span>
+      </div>
+      <span class="text-xs text-slate-400 font-medium">Tối đa 15 MB / tệp</span>
+    </div>
+
+    <!-- Submission Form Card -->
+    <section id="form-card" class="bg-white rounded-2xl shadow-md shadow-indigo-100/60 border border-slate-200/80 p-5 sm:p-7">
+      <form id="submit-form" novalidate class="space-y-5">
+
+        <!-- Row 1: Class & Student Name -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+          <div class="sm:col-span-4">
+            <label for="select-class" class="block text-sm font-bold text-slate-700 mb-1.5">
+              Lớp <span class="text-rose-500">*</span>
+            </label>
+            <select id="select-class" required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+              <option value="">-- Chọn lớp --</option>
+              <option value="9.1">Lớp 9.1</option>
+              <option value="9.2">Lớp 9.2</option>
+              <option value="9.3">Lớp 9.3</option>
+              <option value="9.4">Lớp 9.4</option>
+              <option value="9.5">Lớp 9.5</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-8">
+            <label for="input-name" class="block text-sm font-bold text-slate-700 mb-1.5">
+              Họ và tên học sinh <span class="text-rose-500">*</span>
+            </label>
+            <input id="input-name" type="text" maxlength="60" autocomplete="off" required
+              placeholder="Ví dụ: Nguyễn Văn An"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold text-sm placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
+          </div>
+        </div>
+
+        <!-- Row 2: Subject / File Category -->
+        <div>
+          <span class="block text-sm font-bold text-slate-700 mb-2">
+            Loại bài thực hành <span class="text-rose-500">*</span>
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" id="btn-type-ppt" data-type="ppt"
+              class="type-btn flex items-center gap-3 p-3.5 rounded-xl border-2 border-orange-400 bg-orange-50/70 text-left transition">
+              <div class="w-10 h-10 rounded-lg bg-orange-500 text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">
+                P
+              </div>
+              <div class="min-w-0">
+                <div class="font-bold text-slate-900 text-sm">Bài trình chiếu PowerPoint</div>
+                <div class="text-xs text-slate-500">Tệp .ppt hoặc .pptx</div>
+              </div>
+            </button>
+
+            <button type="button" id="btn-type-xls" data-type="xls"
+              class="type-btn flex items-center gap-3 p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-emerald-300 text-left transition">
+              <div class="w-10 h-10 rounded-lg bg-emerald-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">
+                X
+              </div>
+              <div class="min-w-0">
+                <div class="font-bold text-slate-900 text-sm">Bảng tính Excel</div>
+                <div class="text-xs text-slate-500">Tệp .xls hoặc .xlsx</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Row 3: File Dropzone -->
+        <div>
+          <label for="input-file" class="block text-sm font-bold text-slate-700 mb-1.5">
+            Chọn tệp bài làm trên máy tính <span class="text-rose-500">*</span>
+          </label>
+          <div id="dropzone"
+            class="relative border-2 border-dashed border-slate-300 rounded-2xl p-6 text-center bg-slate-50/70 hover:bg-indigo-50/40 hover:border-indigo-400 transition cursor-pointer">
+            <input id="input-file" type="file" accept=".ppt,.pptx,.xls,.xlsx"
+              class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+            <div id="dropzone-empty" class="pointer-events-none">
+              <div class="w-12 h-12 mx-auto mb-2.5 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                </svg>
+              </div>
+              <p class="text-sm font-bold text-slate-700">Bấm vào đây để chọn tệp hoặc kéo thả tệp vào khung này</p>
+              <p class="text-xs text-slate-500 mt-1">
+                Đặt tên tệp theo mẫu: <span class="font-semibold text-slate-700">HoTen_Lop.pptx</span> hoặc <span class="font-semibold text-slate-700">HoTen_Lop.xlsx</span>
+              </p>
+            </div>
+
+            <div id="dropzone-selected" class="hidden animate-in flex items-center justify-between gap-3 bg-white border border-indigo-200 rounded-xl px-4 py-3 text-left relative z-10">
+              <div class="flex items-center gap-3 min-w-0">
+                <div id="selected-file-badge" class="w-10 h-10 rounded-lg bg-orange-500 text-white font-extrabold text-xs flex items-center justify-center shrink-0">
+                  PPTX
+                </div>
+                <div class="min-w-0">
+                  <p id="selected-file-name" class="text-sm font-bold text-slate-900 truncate"></p>
+                  <p id="selected-file-meta" class="text-xs text-slate-500"></p>
+                </div>
+              </div>
+              <button id="btn-clear-file" type="button"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 border border-rose-200 transition shrink-0">
+                Đổi tệp
+              </button>
+            </div>
+          </div>
+          <p id="file-error" class="hidden mt-2 text-xs font-semibold text-rose-600"></p>
+        </div>
+
+        <!-- Row 4: Optional Note -->
+        <div>
+          <label for="input-note" class="block text-sm font-bold text-slate-700 mb-1.5">
+            Ghi chú thêm <span class="text-slate-400 font-normal">(không bắt buộc)</span>
+          </label>
+          <input id="input-note" type="text" maxlength="120" autocomplete="off"
+            placeholder="Ví dụ: Máy số 12 — Đề 1"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
+        </div>
+
+        <!-- Inline Alert Banner -->
+        <div id="form-alert" class="hidden rounded-xl px-4 py-3 text-sm font-medium"></div>
+
+        <!-- Submit Button -->
+        <button id="btn-submit" type="submit"
+          class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-base shadow-md shadow-indigo-200 transition flex items-center justify-center gap-2">
+          <svg id="submit-spinner" class="hidden w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+          </svg>
+          <span id="submit-btn-text">Nộp bài thực hành</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Success Receipt Card -->
+    <section id="receipt-card" class="hidden animate-in bg-white rounded-2xl shadow-md border-2 border-emerald-200 p-6 sm:p-8 text-center">
+      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+        </svg>
+      </div>
+      <h2 class="text-xl font-extrabold text-emerald-700">Đã nộp bài thành công!</h2>
+      <p class="text-sm text-slate-600 mt-1">Bài làm của em đã được gửi về Google Drive của giáo viên.</p>
+
+      <div class="mt-5 bg-slate-50 border border-slate-200 rounded-xl p-4 text-left text-sm space-y-2 max-w-md mx-auto">
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-500">Học sinh:</span>
+          <span id="rcp-name" class="font-bold text-slate-900 text-right"></span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-500">Lớp:</span>
+          <span id="rcp-class" class="font-bold text-slate-900 text-right"></span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-500">Trường:</span>
+          <span id="rcp-school" class="font-semibold text-slate-800 text-right"></span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-500">Tệp đã nộp:</span>
+          <span id="rcp-file" class="font-bold text-indigo-700 text-right break-all"></span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-500">Thời gian:</span>
+          <span id="rcp-time" class="font-medium text-slate-700 text-right"></span>
+        </div>
+      </div>
+
+      <button id="btn-submit-another" type="button"
+        class="mt-6 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
+        Nộp bài cho học sinh khác (Xóa thông tin cũ)
+      </button>
+    </section>
+
+    <!-- Session History (current browser session only) -->
+    <section id="history-section" class="hidden mt-6 bg-white/90 rounded-2xl border border-slate-200 p-4 sm:p-5">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <h3 class="text-sm font-bold text-slate-700">Lịch sử nộp bài trên máy này (phiên hiện tại)</h3>
+        <span id="history-count" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">0 bài</span>
+      </div>
+      <ul id="history-list" class="divide-y divide-slate-100 text-xs sm:text-sm"></ul>
+    </section>
+  </main>
+
+  <!-- Teacher Settings Modal (PIN Protected) -->
+  <div id="modal-settings" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-md p-5 sm:p-6 animate-in">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <h2 class="text-base font-extrabold text-slate-900">Cài đặt dành cho Giáo viên</h2>
+        <button id="btn-close-settings" type="button"
+          class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center font-bold">
+          ✕
+        </button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="teacher-pin-gate" class="space-y-3">
+        <p class="text-xs text-slate-600">Nhập mã PIN giáo viên để mở cài đặt tên trường và đường dẫn Google Apps Script.</p>
+        <input id="input-pin" type="password" inputmode="numeric" maxlength="10" placeholder="Nhập mã PIN..."
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <p id="pin-error" class="hidden text-xs font-semibold text-rose-600">Mã PIN chưa đúng.</p>
+        <button id="btn-unlock-pin" type="button"
+          class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">
+          Mở khóa cài đặt
+        </button>
+      </div>
+
+      <!-- Unlocked Settings Panel -->
+      <div id="teacher-settings-body" class="hidden space-y-4">
+        <div>
+          <label for="setting-school" class="block text-xs font-bold text-slate-700 mb-1">Tên trường mặc định</label>
+          <input id="setting-school" type="text" maxlength="60"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <p class="text-[11px] text-slate-500 mt-1">Tên trường được cố định sẵn để học sinh không gõ nhầm làm lạc thư mục Drive.</p>
+        </div>
+
+        <div>
+          <label for="setting-gas-url" class="block text-xs font-bold text-slate-700 mb-1">Đường dẫn Google Apps Script (/exec)</label>
+          <input id="setting-gas-url" type="url"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="btn-reset-settings" type="button"
+            class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+            Mặc định
+          </button>
+          <button id="btn-save-settings" type="button"
+            class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
+            Lưu cài đặt
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbw3QUzkB6YhA7nSCFXEjmo9nedIypXWiNxr-QY5-rqE5oD_xRFimsiV6zq_26KlzWg4/exec";
+    const DEFAULT_SCHOOL = "THCS Hồng Thái";
+    const TEACHER_PIN = "2026";
+    const MAX_FILE_BYTES = 15 * 1024 * 1024; // 15 MB
+    const SETTINGS_KEY = "nop_bai_tin_9_settings_v1";
+
+    const ALLOWED_EXTS = ["ppt", "pptx", "xls", "xlsx"];
+
+    let config = {
+      school: DEFAULT_SCHOOL,
+      gasUrl: DEFAULT_GAS_URL
+    };
+
+    let selectedType = "ppt"; // "ppt" | "xls"
+    let selectedFile = null;
+    let sessionHistory = [];
+
+    function loadConfig() {
+      try {
+        const raw = localStorage.getItem(SETTINGS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.school) config.school = String(parsed.school).trim();
+          if (parsed.gasUrl && parsed.gasUrl.startsWith("https://")) config.gasUrl = parsed.gasUrl.trim();
+        }
+      } catch (e) {}
+
+      const params = new URLSearchParams(window.location.search);
+      const urlSchool = params.get("school");
+      const urlGas = params.get("gas") || params.get("sheet");
+      if (urlSchool && urlSchool.trim()) config.school = urlSchool.trim();
+      if (urlGas && urlGas.trim().startsWith("https://")) config.gasUrl = urlGas.trim();
+
+      document.getElementById("header-school-name").textContent = config.school;
+    }
+
+    function saveConfig() {
+      try {
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(config));
+      } catch (e) {}
+      document.getElementById("header-school-name").textContent = config.school;
+    }
+
+    function setWorkType(type) {
+      selectedType = type;
+      const btnPpt = document.getElementById("btn-type-ppt");
+      const btnXls = document.getElementById("btn-type-xls");
+      if (type === "ppt") {
+        btnPpt.className = "type-btn flex items-center gap-3 p-3.5 rounded-xl border-2 border-orange-400 bg-orange-50/70 text-left transition";
+        btnXls.className = "type-btn flex items-center gap-3 p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-emerald-300 text-left transition";
+      } else {
+        btnXls.className = "type-btn flex items-center gap-3 p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50/70 text-left transition";
+        btnPpt.className = "type-btn flex items-center gap-3 p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-orange-300 text-left transition";
+      }
+    }
+
+    function formatSize(bytes) {
+      if (bytes < 1024) return bytes + " B";
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+      return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+    }
+
+    function showFormAlert(msg, kind) {
+      const box = document.getElementById("form-alert");
+      if (!msg) {
+        box.classList.add("hidden");
+        return;
+      }
+      box.textContent = msg;
+      box.classList.remove("hidden", "bg-rose-50", "text-rose-700", "border", "border-rose-200", "bg-emerald-50", "text-emerald-700", "border-emerald-200");
+      if (kind === "error") {
+        box.classList.add("bg-rose-50", "text-rose-700", "border", "border-rose-200");
+      } else {
+        box.classList.add("bg-emerald-50", "text-emerald-700", "border", "border-emerald-200");
+      }
+    }
+
+    function handleFilePicked(file) {
+      const errEl = document.getElementById("file-error");
+      errEl.classList.add("hidden");
+      showFormAlert("", "error");
+
+      if (!file) {
+        clearSelectedFile();
+        return;
+      }
+
+      const ext = (file.name.split(".").pop() || "").toLowerCase();
+      if (!ALLOWED_EXTS.includes(ext)) {
+        clearSelectedFile();
+        errEl.textContent = "Chỉ chấp nhận tệp PowerPoint (.ppt, .pptx) hoặc Excel (.xls, .xlsx). Tệp bạn chọn có đuôi ." + (ext || "không rõ") + ".";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      if (file.size > MAX_FILE_BYTES) {
+        clearSelectedFile();
+        errEl.textContent = "Tệp vượt quá giới hạn 15 MB (" + formatSize(file.size) + "). Hãy nén bớt ảnh trong bài rồi thử lại.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      selectedFile = file;
+      const isPpt = ext === "ppt" || ext === "pptx";
+      setWorkType(isPpt ? "ppt" : "xls");
+
+      const badge = document.getElementById("selected-file-badge");
+      badge.textContent = ext.toUpperCase();
+      badge.className = "w-10 h-10 rounded-lg text-white font-extrabold text-xs flex items-center justify-center shrink-0 " + (isPpt ? "bg-orange-500" : "bg-emerald-600");
+
+      document.getElementById("selected-file-name").textContent = file.name;
+      document.getElementById("selected-file-meta").textContent = (isPpt ? "PowerPoint" : "Excel") + " • " + formatSize(file.size);
+      document.getElementById("dropzone-empty").classList.add("hidden");
+      document.getElementById("dropzone-selected").classList.remove("hidden");
+    }
+
+    function clearSelectedFile() {
+      selectedFile = null;
+      document.getElementById("input-file").value = "";
+      document.getElementById("dropzone-selected").classList.add("hidden");
+      document.getElementById("dropzone-empty").classList.remove("hidden");
+    }
+
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || "");
+          const idx = result.indexOf(",");
+          resolve(idx >= 0 ? result.slice(idx + 1) : result);
+        };
+        reader.onerror = () => reject(new Error("Không đọc được tệp từ máy tính."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderHistory() {
+      const sec = document.getElementById("history-section");
+      const list = document.getElementById("history-list");
+      const count = document.getElementById("history-count");
+      if (sessionHistory.length === 0) {
+        sec.classList.add("hidden");
+        return;
+      }
+      sec.classList.remove("hidden");
+      count.textContent = sessionHistory.length + " bài";
+      list.innerHTML = "";
+      sessionHistory.forEach((item) => {
+        const li = document.createElement("li");
+        li.className = "py-2.5 flex items-center justify-between gap-2";
+        const left = document.createElement("div");
+        left.className = "min-w-0";
+        const title = document.createElement("div");
+        title.className = "font-bold text-slate-800 truncate";
+        title.textContent = item.name + " (Lớp " + item.className + ")";
+        const sub = document.createElement("div");
+        sub.className = "text-xs text-slate-500 truncate";
+        sub.textContent = item.fileName;
+        left.appendChild(title);
+        left.appendChild(sub);
+
+        const right = document.createElement("span");
+        right.className = "text-xs font-semibold text-emerald-600 shrink-0";
+        right.textContent = item.time;
+        li.appendChild(left);
+        li.appendChild(right);
+        list.appendChild(li);
+      });
+    }
+
+    async function submitHomework(ev) {
+      ev.preventDefault();
+      showFormAlert("", "error");
+
+      const studentClass = document.getElementById("select-class").value.trim();
+      const studentName = document.getElementById("input-name").value.trim();
+      const note = document.getElementById("input-note").value.trim();
+
+      if (!studentClass) {
+        showFormAlert("Em hãy chọn Lớp trước khi nộp bài nhé.", "error");
+        document.getElementById("select-class").focus();
+        return;
+      }
+      if (studentName.length < 2) {
+        showFormAlert("Em hãy nhập đầy đủ Họ và tên trước khi nộp bài nhé.", "error");
+        document.getElementById("input-name").focus();
+        return;
+      }
+      if (!selectedFile) {
+        showFormAlert("Em chưa chọn tệp PowerPoint hoặc Excel để nộp.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("btn-submit");
+      const spinner = document.getElementById("submit-spinner");
+      const btnText = document.getElementById("submit-btn-text");
+      btn.disabled = true;
+      spinner.classList.remove("hidden");
+      btnText.textContent = "Đang tải bài lên Google Drive...";
+
+      try {
+        const base64Data = await readFileAsBase64(selectedFile);
+        const topicLabel = selectedType === "ppt"
+          ? "Thực hành Tin học 9 - PowerPoint"
+          : "Thực hành Tin học 9 - Excel";
+
+        const payload = {
+          school: config.school || DEFAULT_SCHOOL,
+          rootFolderName: "BaiThucHanh_TinHoc9",
+          targetSheet: "ThiThucHanh9",
+          activityType: "Thi Thực Hành",
+          name: studentName,
+          className: studentClass,
+          topic: topicLabel,
+          fileName: selectedFile.name,
+          fileMime: selectedFile.type || "application/octet-stream",
+          fileBase64: base64Data,
+          detail: note || ("[Nộp bài Tin học 9: " + selectedFile.name + "]"),
+          skipAI: true
+        };
+
+        const targetUrl = (config.gasUrl && config.gasUrl.startsWith("https://")) ? config.gasUrl : DEFAULT_GAS_URL;
+        const resp = await fetch(targetUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          redirect: "follow",
+          body: JSON.stringify(payload)
+        });
+
+        const rawText = await resp.text();
+        let ok = false;
+        try {
+          const parsed = JSON.parse(rawText);
+          ok = Boolean(parsed && parsed.status === "ok");
+        } catch (e) {
+          ok = resp.ok;
+        }
+
+        if (!ok) {
+          throw new Error("Máy chủ Google chưa xác nhận lưu tệp. Em hãy kiểm tra mạng và bấm nộp lại.");
+        }
+
+        const timeStr = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        document.getElementById("rcp-name").textContent = studentName;
+        document.getElementById("rcp-class").textContent = "Lớp " + studentClass;
+        document.getElementById("rcp-school").textContent = config.school;
+        document.getElementById("rcp-file").textContent = selectedFile.name;
+        document.getElementById("rcp-time").textContent = timeStr;
+
+        sessionHistory.unshift({
+          name: studentName,
+          className: studentClass,
+          fileName: selectedFile.name,
+          time: timeStr
+        });
+        renderHistory();
+
+        document.getElementById("form-card").classList.add("hidden");
+        document.getElementById("receipt-card").classList.remove("hidden");
+      } catch (err) {
+        showFormAlert(err && err.message ? err.message : "Không thể gửi bài. Em hãy kiểm tra kết nối mạng và thử lại.", "error");
+      } finally {
+        btn.disabled = false;
+        spinner.classList.add("hidden");
+        btnText.textContent = "Nộp bài thực hành";
+      }
+    }
+
+    function resetForNextStudent() {
+      document.getElementById("input-name").value = "";
+      document.getElementById("input-note").value = "";
+      clearSelectedFile();
+      showFormAlert("", "error");
+      document.getElementById("receipt-card").classList.add("hidden");
+      document.getElementById("form-card").classList.remove("hidden");
+      document.getElementById("input-name").focus();
+    }
+
+    // Settings modal logic
+    function openSettingsModal() {
+      document.getElementById("input-pin").value = "";
+      document.getElementById("pin-error").classList.add("hidden");
+      document.getElementById("teacher-pin-gate").classList.remove("hidden");
+      document.getElementById("teacher-settings-body").classList.add("hidden");
+      document.getElementById("modal-settings").classList.remove("hidden");
+      document.getElementById("input-pin").focus();
+    }
+
+    function closeSettingsModal() {
+      document.getElementById("modal-settings").classList.add("hidden");
+    }
+
+    function unlockSettings() {
+      const val = document.getElementById("input-pin").value.trim();
+      if (val !== TEACHER_PIN) {
+        document.getElementById("pin-error").classList.remove("hidden");
+        return;
+      }
+      document.getElementById("pin-error").classList.add("hidden");
+      document.getElementById("teacher-pin-gate").classList.add("hidden");
+      document.getElementById("teacher-settings-body").classList.remove("hidden");
+      document.getElementById("setting-school").value = config.school;
+      document.getElementById("setting-gas-url").value = config.gasUrl;
+    }
+
+    // Wire events
+    document.getElementById("btn-type-ppt").addEventListener("click", () => setWorkType("ppt"));
+    document.getElementById("btn-type-xls").addEventListener("click", () => setWorkType("xls"));
+
+    const inputFile = document.getElementById("input-file");
+    const dropzone = document.getElementById("dropzone");
+
+    inputFile.addEventListener("change", (e) => {
+      handleFilePicked(e.target.files && e.target.files[0]);
+    });
+
+    dropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropzone.classList.add("drop-active");
+    });
+    dropzone.addEventListener("dragleave", () => {
+      dropzone.classList.remove("drop-active");
+    });
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("drop-active");
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleFilePicked(e.dataTransfer.files[0]);
+      }
+    });
+
+    document.getElementById("btn-clear-file").addEventListener("click", (e) => {
+      e.stopPropagation();
+      clearSelectedFile();
+    });
+
+    document.getElementById("submit-form").addEventListener("submit", submitHomework);
+    document.getElementById("btn-submit-another").addEventListener("click", resetForNextStudent);
+
+    document.getElementById("btn-open-settings").addEventListener("click", openSettingsModal);
+    document.getElementById("btn-close-settings").addEventListener("click", closeSettingsModal);
+    document.getElementById("modal-settings").addEventListener("click", (e) => {
+      if (e.target.id === "modal-settings") closeSettingsModal();
+    });
+    document.getElementById("btn-unlock-pin").addEventListener("click", unlockSettings);
+    document.getElementById("input-pin").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlockSettings();
+    });
+
+    document.getElementById("btn-save-settings").addEventListener("click", () => {
+      const s = document.getElementById("setting-school").value.trim();
+      const g = document.getElementById("setting-gas-url").value.trim();
+      if (s) config.school = s;
+      if (g && g.startsWith("https://")) config.gasUrl = g;
+      saveConfig();
+      closeSettingsModal();
+    });
+
+    document.getElementById("btn-reset-settings").addEventListener("click", () => {
+      config.school = DEFAULT_SCHOOL;
+      config.gasUrl = DEFAULT_GAS_URL;
+      saveConfig();
+      document.getElementById("setting-school").value = config.school;
+      document.getElementById("setting-gas-url").value = config.gasUrl;
+    });
+
+    loadConfig();
+  </script>
+</body>
+</html>
